@@ -1,0 +1,15 @@
+# Baseline vision pipeline: image loader -> ResNet + CLIP classifiers (mock)
+# -> ensemble voter. Component names are the registered builtin adapters in
+# pa-adapters (pa_adapters/builtin.py) — unregistered names are rejected by
+# the feasibility filter (Tầng 1) before any benchmark runs.
+pipeline_id: "image-classification-baseline-v1"
+pipeline_version: "0.1"
+steps:
+  - component: image-loader
+    config: {}
+  - component: resnet-classifier
+    config: {}
+  - component: clip-classifier
+    config: {}
+  - component: ensemble-voter
+    config: {}
