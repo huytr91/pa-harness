@@ -1,0 +1,13 @@
+# Baseline ASR pipeline: audio loader -> Whisper ASR (mock) -> text normalizer.
+# Component names are the registered builtin adapters in pa-adapters
+# (pa_adapters/builtin.py) — unregistered names are rejected by the
+# feasibility filter (Tầng 1) before any benchmark runs.
+pipeline_id: "audio-transcription-baseline-v1"
+pipeline_version: "0.1"
+steps:
+  - component: audio-loader
+    config: {}
+  - component: whisper-asr
+    config: {model: "whisper-small", lang: "vi"}
+  - component: text-normalizer
+    config: {}
