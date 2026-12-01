@@ -1,0 +1,7 @@
+problem_fingerprint:
+  domain: "document-ocr"
+  language: "en"
+  document_type: "academic-paper"
+  quality_target: 0.96
+  throughput_target: "batch-offline"
+  budget_constraint_usd_per_unit: null

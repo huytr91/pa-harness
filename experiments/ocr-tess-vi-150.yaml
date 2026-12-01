@@ -1,0 +1,5 @@
+pipeline_id: "ocr-tess-vi-150"
+pipeline_version: "0.1"
+steps:
+  - component: tesseract-ocr
+    config: {lang: "vie", dpi: 150, max_pages: 3}

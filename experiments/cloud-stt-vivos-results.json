@@ -1,0 +1,72 @@
+{
+ "provider": "google-gemini",
+ "model": "gemini-3.5-flash",
+ "samples": 12,
+ "mean_wer": 0.0167,
+ "latency_p50_ms": 16403.2,
+ "latency_mean_ms": 12231.2,
+ "total_prompt_tokens": 1177,
+ "total_output_tokens": 130,
+ "per_sample": {
+  "vivos-test-01.wav": {
+   "wer": 0.0,
+   "latency_ms": 1754.2,
+   "transcript": "Tuy nhiên ca ghép đã hoàn tất như dự kiến ông Liêm nói"
+  },
+  "vivos-test-02.wav": {
+   "wer": 0.0,
+   "latency_ms": 1751.7,
+   "transcript": "Có nhiều người tôi còn nhớ được cả tên"
+  },
+  "vivos-test-03.wav": {
+   "wer": 0.0,
+   "latency_ms": 2384.4,
+   "transcript": "Ăn ở có nhân có nghĩa"
+  },
+  "vivos-test-04.wav": {
+   "wer": 0.0,
+   "latency_ms": 1697.1,
+   "transcript": "Những loại thực phẩm này"
+  },
+  "vivos-test-05.wav": {
+   "wer": 0.0,
+   "latency_ms": 2524.0,
+   "transcript": "hai mươi sáu hai mươi bảy"
+  },
+  "vivos-test-06.wav": {
+   "wer": 0.0,
+   "latency_ms": 18992.2,
+   "transcript": "Sự buồn tẻ trong công việc có thể trở thành mảnh đất màu mỡ cho hoạt động sáng tạo."
+  },
+  "vivos-test-07.wav": {
+   "wer": 0.0,
+   "latency_ms": 17218.8,
+   "transcript": "Nhiều điểm nóng đã hạ nhiệt"
+  },
+  "vivos-test-08.wav": {
+   "wer": 0.0,
+   "latency_ms": 16403.2,
+   "transcript": "Học bổng nghiên cứu sinh sau tiến sĩ tại Hàn Quốc"
+  },
+  "vivos-test-09.wav": {
+   "wer": 0.0,
+   "latency_ms": 26331.4,
+   "transcript": "Trường Đại học Khoa học Tự nhiên Thành phố Hồ Chí Minh"
+  },
+  "vivos-test-10.wav": {
+   "wer": 0.0,
+   "latency_ms": 10249.6,
+   "transcript": "Cảnh sát không thông báo về những gì chứa trong hai gói này"
+  },
+  "vivos-test-11.wav": {
+   "wer": 0.0,
+   "latency_ms": 28219.8,
+   "transcript": "Mà khi chúng ta nắm giữ được"
+  },
+  "vivos-test-12.wav": {
+   "wer": 0.2,
+   "latency_ms": 19247.6,
+   "transcript": "Hai thâm tím chậm lành"
+  }
+ }
+}
