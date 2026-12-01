@@ -97,11 +97,19 @@ class PipelineRunner:
         success = True
         error: Optional[str] = None
         last_result: Optional[ComponentResult] = None
+        primary_confidence: Optional[float] = None
 
         try:
             for step, adapter in zip(self.pipeline.steps, self._adapters):
                 result = adapter.process(text, step.config, context)
                 last_result = result
+                # Confidence đại diện = confidence ĐẦU TIÊN có giá trị theo thứ
+                # tự bước — tức của bước mô hình chính (ASR/OCR/classifier).
+                # Trước đây lấy của bước CUỐI, nên một bước hậu xử lý rẻ
+                # (text-normalizer mock trả cứng 0.97) ghi đè mất confidence
+                # thật của mô hình — xem experiments/WHISPER_VALIDATION.md.
+                if primary_confidence is None and result.self_confidence is not None:
+                    primary_confidence = result.self_confidence
                 if not result.success:
                     success = False
                     error = result.error or f"component '{step.component}' thất bại không rõ lý do"
@@ -127,5 +135,5 @@ class PipelineRunner:
             success=success,
             error=error,
             output_text=text if success else "",
-            self_confidence=last_result.self_confidence if last_result else None,
+            self_confidence=primary_confidence,
         )

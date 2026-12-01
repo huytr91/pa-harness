@@ -1,0 +1,61 @@
+{
+ "experiment_id": "exp-cd85dea28ae3",
+ "samples": 12,
+ "harness": {
+  "asr-faster-whisper-tiny-v1": {
+   "quality_relative": 0.4015,
+   "quality_confidence": 0.4483,
+   "latency_p50_ms": 623.4,
+   "success_rate": 1.0
+  },
+  "asr-faster-whisper-small-v1": {
+   "quality_relative": 0.5985,
+   "quality_confidence": 0.7059,
+   "latency_p50_ms": 3054.2,
+   "success_rate": 1.0
+  }
+ },
+ "ground_truth_mean_wer": {
+  "asr-faster-whisper-tiny-v1": 0.4266,
+  "asr-faster-whisper-small-v1": 0.1895
+ },
+ "per_sample_wer": {
+  "asr-faster-whisper-tiny-v1": {
+   "vivos-test-01.wav": 0.3077,
+   "vivos-test-02.wav": 0.3333,
+   "vivos-test-03.wav": 0.3333,
+   "vivos-test-04.wav": 0.2,
+   "vivos-test-05.wav": 0.8333,
+   "vivos-test-06.wav": 0.3684,
+   "vivos-test-07.wav": 0.5,
+   "vivos-test-08.wav": 0.9091,
+   "vivos-test-09.wav": 0.3333,
+   "vivos-test-10.wav": 0.2308,
+   "vivos-test-11.wav": 0.0,
+   "vivos-test-12.wav": 0.8
+  },
+  "asr-faster-whisper-small-v1": {
+   "vivos-test-01.wav": 0.2308,
+   "vivos-test-02.wav": 0.0,
+   "vivos-test-03.wav": 0.0,
+   "vivos-test-04.wav": 0.0,
+   "vivos-test-05.wav": 1.0,
+   "vivos-test-06.wav": 0.1053,
+   "vivos-test-07.wav": 0.0,
+   "vivos-test-08.wav": 0.4545,
+   "vivos-test-09.wav": 0.0833,
+   "vivos-test-10.wav": 0.0,
+   "vivos-test-11.wav": 0.0,
+   "vivos-test-12.wav": 0.4
+  }
+ },
+ "harness_ranking_best_first": [
+  "asr-faster-whisper-small-v1",
+  "asr-faster-whisper-tiny-v1"
+ ],
+ "wer_ranking_best_first": [
+  "asr-faster-whisper-small-v1",
+  "asr-faster-whisper-tiny-v1"
+ ],
+ "verdict": "MATCH"
+}
