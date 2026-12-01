@@ -29,10 +29,11 @@ Method and caveats: `experiments/CLOUD_STT_VIVOS.md`,
 The harness's own relative-quality ranking (no ground truth used) agrees
 with the WER ranking for the two local pipelines: small 0.599 > tiny 0.402.
 
-## OCR: Tesseract 150 vs 300 DPI, Vietnamese + English (CER vs PDF text layer)
+## OCR: Tesseract 150 vs 300 DPI, Vietnamese + English + French (CER vs PDF text layer)
 
 Vietnamese: 6 real financial-report PDFs. English: 2 arXiv papers
-(Attention Is All You Need; BERT). Error scored two ways — CER
+(Attention Is All You Need; BERT). French: 2 French Wikipedia articles
+(RGPD; Intelligence artificielle). Error scored two ways — CER
 (order-sensitive) and a word-multiset error (order-insensitive).
 
 | language / config | CER | word-bag err | latency p50/doc |
@@ -41,11 +42,16 @@ Vietnamese: 6 real financial-report PDFs. English: 2 arXiv papers
 | Vietnamese, 300 DPI | 0.318 | 0.205 | 8.8 s |
 | English, 150 DPI | **0.045** | 0.042 | 18.5 s |
 | English, 300 DPI | 0.057 | 0.042 | 24.3 s |
+| French, 150 DPI | 0.206 | 0.053 | 17.0 s |
+| French, 300 DPI | 0.211 | 0.047 | 23.0 s |
 
 Takeaway: **on born-digital PDFs, 300 DPI buys nothing** — quality is a
-tie in both languages (the harness's relative quality agrees: 0.499 vs
-0.501), while 300 DPI costs +7% (Vietnamese) to +31% (English) more time.
-150 DPI is the rational default for digital-born documents. Details and
+tie in all three languages (the harness's relative quality agrees: 0.499 vs
+0.501), while 300 DPI costs +7% (Vietnamese) to +35% (French) more time.
+150 DPI is the rational default for digital-born documents. French CER is
+higher in absolute terms because Wikipedia first pages carry infoboxes and
+sidebars that CER punishes for reading order — the word-bag error (0.05)
+shows the words are mostly captured. Details and
 caveats: `experiments/OCR_VALIDATION.md`.
 
 ## How to reproduce

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """run_ocr_validation.py — Does the harness rank REAL OCR pipelines correctly,
-in two languages?
+in three languages?
 
 Pipelines: Tesseract at 150 DPI vs 300 DPI (the classic speed/quality
 trade-off), run through pa-harness on:
   - Vietnamese: 6 real BCTC PDFs (samples-real/document-ocr)
   - English:    2 arXiv papers (experiments/ocr-samples-en)
+  - French:     2 French Wikipedia articles (experiments/ocr-samples-fr)
 Ground truth: each PDF's own text layer (same pages the OCR saw),
 scored with CER (character error rate) + a word-multiset error that is
 insensitive to reading-order differences (two-column papers).
@@ -17,6 +18,10 @@ Requires: tesseract binary (vie+eng), pip install pymupdf pytesseract rapidfuzz
 English samples (not committed, PDFs): download into experiments/ocr-samples-en/
   https://arxiv.org/pdf/1706.03762  (arxiv-attention-1706.03762.pdf)
   https://arxiv.org/pdf/1810.04805  (arxiv-bert-1810.04805.pdf)
+French samples (not committed, PDFs): download into experiments/ocr-samples-fr/
+  https://fr.wikipedia.org/api/rest_v1/page/pdf/R%C3%A8glement_g%C3%A9n%C3%A9ral_sur_la_protection_des_donn%C3%A9es  (rgpd-fr-wikipedia.pdf)
+  https://fr.wikipedia.org/api/rest_v1/page/pdf/Intelligence_artificielle  (ia-fr-wikipedia.pdf)
+  Requires tesseract fra data (tessdata_fast fra.traineddata).
 Vietnamese samples: symlink or copy samples-real/document-ocr/*.pdf into
 experiments/ocr-samples-vi/ (after checking out the data pack).
 """
@@ -56,6 +61,12 @@ CASES = [
         "problem": os.path.join(HERE, "problem.ocr-en.yaml"),
         "samples": os.path.join(HERE, "ocr-samples-en"),
         "pipelines": ["ocr-tess-en-150.yaml", "ocr-tess-en-300.yaml"],
+    },
+    {
+        "lang": "fr",
+        "problem": os.path.join(HERE, "problem.ocr-fr.yaml"),
+        "samples": os.path.join(HERE, "ocr-samples-fr"),
+        "pipelines": ["ocr-tess-fr-150.yaml", "ocr-tess-fr-300.yaml"],
     },
 ]
 
