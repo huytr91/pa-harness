@@ -78,6 +78,8 @@ python cli.py query --db benchmarks.duckdb --min-quality 0.4
 
 Published metrics only (no PDFs): [`results/sample-ocr-vi/`](results/sample-ocr-vi/).
 
+**Real public data (all 3 domains):** [`results/real-public-v1/`](results/real-public-v1/) — 6 public disclosure PDFs, 12 VIVOS test utterances, 20 CIFAR-10 test images; rebuild the pack with `python samples-real/fetch_samples.py`.
+
 - **96 runs** = 16 multi-page VI PDFs × 3 × `vn-pdf-extract-lite-v1` / `vn-pdf-extract-deep-v1`
 - Measures latency / RAM / success / extracted `text_chars` via **pypdf text-layer** (not scan OCR)
 - Relative quality only — no ground-truth CER
