@@ -5,8 +5,9 @@ quality_signals.py — Tầng 1 (tín hiệu tự động, KHÔNG cần ground t
   1. Cross-pipeline agreement — so sánh output giữa các candidate pipeline
      trên CÙNG một tài liệu.
   2. Structural/self-consistency validator — rule-based, rẻ, không cần LLM.
-  3. Model self-confidence — passthrough từ ComponentResult.self_confidence
-     (đã có sẵn miễn phí từ adapter, xem adapters/builtin.py::OcrEngineAdapter).
+  3. Model self-confidence — từ ComponentResult.self_confidence của bước mô
+     hình chính (runner lấy giá trị đầu tiên có trong pipeline), đưa thẳng
+     vào pairwise outcome trong aggregate_quality_signals().
 
   KHÔNG cài LLM/VLM-as-judge ở bản này (tài liệu liệt kê là kỹ thuật thứ 2
   trong Tầng 1) — nó cần gọi model qua ModelRouter giống pa-interview-agent,
@@ -179,6 +180,7 @@ def aggregate_quality_signals(
     self_confidence: dict[str, Optional[float]],
     validator_names: Optional[list[str]] = None,
     structural_weight: float = 0.7,
+    confidence_weight: float = 0.5,
     agreement_weight: float = 0.3,
 ) -> QualitySignalReport:
     """outputs/contexts/self_confidence đều khóa theo pipeline_id, tất cả chạy
@@ -203,11 +205,28 @@ def aggregate_quality_signals(
             struct_a, struct_b = structural_avg[pid_a], structural_avg[pid_b]
             struct_gap = struct_a - struct_b  # >0 nghĩa A có validator tốt hơn B
 
-            # Trộn 2 tín hiệu: validator quyết ai thắng khi 2 bên khác biệt rõ
-            # (structural_weight); agreement kéo kết quả về "hòa" khi 2 output
-            # gần giống nhau (agreement_weight) — agreement cao tự nó không nói
-            # ai đúng hơn, chỉ củng cố việc "không nên phạt nhau nặng".
-            base_a_wins = 0.5 + max(-0.5, min(0.5, struct_gap)) * structural_weight
+            # Tín hiệu 3: chênh self-confidence của mô hình chính. Trước đây
+            # self_confidence chỉ được ghi vào report mà KHÔNG tham gia outcome
+            # — hệ quả đo được (experiments/WHISPER_VALIDATION.md): 2 model ASR
+            # thật chênh WER 2.25x vẫn hòa 0.5/0.5 vì validator cấu trúc mù
+            # trước lỗi thay từ. Confidence (vd. exp(avg_logprob) của Whisper)
+            # là tín hiệu rẻ có sẵn duy nhất phản ứng với loại lỗi đó.
+            conf_a, conf_b = self_confidence.get(pid_a), self_confidence.get(pid_b)
+            conf_gap = (
+                conf_a - conf_b
+                if conf_a is not None and conf_b is not None
+                else 0.0
+            )
+
+            # Trộn 3 tín hiệu: validator + self-confidence quyết ai thắng khi
+            # khác biệt rõ; agreement kéo kết quả về "hòa" khi 2 output gần
+            # giống nhau (agreement_weight) — agreement cao tự nó không nói ai
+            # đúng hơn, chỉ củng cố việc "không nên phạt nhau nặng".
+            base_a_wins = (
+                0.5
+                + max(-0.5, min(0.5, struct_gap)) * structural_weight
+                + max(-1.0, min(1.0, conf_gap)) * confidence_weight
+            )
             pulled_to_tie = base_a_wins * (1 - agreement_weight * agreement) + 0.5 * (
                 agreement_weight * agreement
             )

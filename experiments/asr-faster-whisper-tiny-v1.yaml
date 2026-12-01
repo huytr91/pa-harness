@@ -1,0 +1,7 @@
+pipeline_id: "asr-faster-whisper-tiny-v1"
+pipeline_version: "0.1"
+steps:
+  - component: whisper-faster
+    config: {model: "tiny", lang: "vi"}
+  - component: text-normalizer
+    config: {}
