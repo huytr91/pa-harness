@@ -1,0 +1,22 @@
+{
+ "cifar10-test-cat-01.jpg": "cat",
+ "cifar10-test-ship-01.jpg": "ship",
+ "cifar10-test-ship-02.jpg": "ship",
+ "cifar10-test-airplane-01.jpg": "airplane",
+ "cifar10-test-frog-01.jpg": "frog",
+ "cifar10-test-frog-02.jpg": "frog",
+ "cifar10-test-automobile-01.jpg": "automobile",
+ "cifar10-test-cat-02.jpg": "cat",
+ "cifar10-test-automobile-02.jpg": "automobile",
+ "cifar10-test-airplane-02.jpg": "airplane",
+ "cifar10-test-truck-01.jpg": "truck",
+ "cifar10-test-dog-01.jpg": "dog",
+ "cifar10-test-horse-01.jpg": "horse",
+ "cifar10-test-truck-02.jpg": "truck",
+ "cifar10-test-dog-02.jpg": "dog",
+ "cifar10-test-horse-02.jpg": "horse",
+ "cifar10-test-deer-01.jpg": "deer",
+ "cifar10-test-bird-01.jpg": "bird",
+ "cifar10-test-deer-02.jpg": "deer",
+ "cifar10-test-bird-02.jpg": "bird"
+}

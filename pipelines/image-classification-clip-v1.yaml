@@ -1,0 +1,9 @@
+# Second vision candidate for cross-pipeline comparison on real images:
+# CLIP-only path (baseline uses ResNet + CLIP + ensemble voter).
+pipeline_id: "image-classification-clip-v1"
+pipeline_version: "0.1"
+steps:
+  - component: image-loader
+    config: {}
+  - component: clip-classifier
+    config: {}

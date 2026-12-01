@@ -1,0 +1,13 @@
+# Second ASR candidate for cross-pipeline comparison on real audio:
+# same Whisper mock with higher simulated noise + speaker diarization step.
+pipeline_id: "audio-transcription-diarized-v1"
+pipeline_version: "0.1"
+steps:
+  - component: audio-loader
+    config: {}
+  - component: whisper-asr
+    config: {model: "whisper-small", lang: "vi", noise_rate: 0.10}
+  - component: speaker-diarizer
+    config: {}
+  - component: text-normalizer
+    config: {}
