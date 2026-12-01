@@ -1,0 +1,74 @@
+{
+ "vi": {
+  "samples": 6,
+  "harness": {
+   "ocr-tess-vi-150": {
+    "quality_relative": 0.4993,
+    "quality_confidence": 0.8641,
+    "latency_p50_ms": 8202.7,
+    "success_rate": 1.0
+   },
+   "ocr-tess-vi-300": {
+    "quality_relative": 0.5007,
+    "quality_confidence": 0.8664,
+    "latency_p50_ms": 8815.9,
+    "success_rate": 1.0
+   }
+  },
+  "ground_truth": {
+   "ocr-tess-vi-150": {
+    "mean_cer": 0.3265,
+    "mean_word_bag_error": 0.2045
+   },
+   "ocr-tess-vi-300": {
+    "mean_cer": 0.3175,
+    "mean_word_bag_error": 0.2051
+   }
+  },
+  "harness_ranking_best_first": [
+   "ocr-tess-vi-300",
+   "ocr-tess-vi-150"
+  ],
+  "cer_ranking_best_first": [
+   "ocr-tess-vi-300",
+   "ocr-tess-vi-150"
+  ],
+  "verdict": "MATCH"
+ },
+ "en": {
+  "samples": 2,
+  "harness": {
+   "ocr-tess-en-150": {
+    "quality_relative": 0.499,
+    "quality_confidence": 0.9365,
+    "latency_p50_ms": 18456.0,
+    "success_rate": 1.0
+   },
+   "ocr-tess-en-300": {
+    "quality_relative": 0.501,
+    "quality_confidence": 0.9391,
+    "latency_p50_ms": 24272.6,
+    "success_rate": 1.0
+   }
+  },
+  "ground_truth": {
+   "ocr-tess-en-150": {
+    "mean_cer": 0.0447,
+    "mean_word_bag_error": 0.0418
+   },
+   "ocr-tess-en-300": {
+    "mean_cer": 0.0567,
+    "mean_word_bag_error": 0.0424
+   }
+  },
+  "harness_ranking_best_first": [
+   "ocr-tess-en-300",
+   "ocr-tess-en-150"
+  ],
+  "cer_ranking_best_first": [
+   "ocr-tess-en-150",
+   "ocr-tess-en-300"
+  ],
+  "verdict": "MISMATCH"
+ }
+}
